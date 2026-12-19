@@ -1,9 +1,10 @@
 /* Word Sprouts PWA service worker. Bump this name when the offline shell changes. */
-const CACHE_NAME = 'word-sprouts-v16';
+const CACHE_NAME = 'word-sprouts-v17';
 const scopedUrl = (path) => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [
   scopedUrl('./'),
-  scopedUrl('assets/index-CqBTKNAn.js'),
+  scopedUrl('assets/index-CqBTKNAn.js?v=17'),
+  scopedUrl('assets/progress.js'),
   scopedUrl('assets/index-CSSTOOWh.css'),
   scopedUrl('offline.html'),
   scopedUrl('manifest.webmanifest'),
@@ -26,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     Promise.all([
-      caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))),
+      caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('word-sprouts-v') && key !== CACHE_NAME).map((key) => caches.delete(key)))),
       self.clients.claim()
     ])
   );
