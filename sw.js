@@ -1,9 +1,10 @@
 /* Word Sprouts PWA service worker. Bump this name when the offline shell changes. */
-const CACHE_NAME = 'word-sprouts-v18';
+const CACHE_NAME = 'word-sprouts-v19';
 const scopedUrl = (path) => new URL(path, self.registration.scope).toString();
 const APP_SHELL = [
   scopedUrl('./'),
-  scopedUrl('assets/index-CqBTKNAn.js?v=18'),
+  scopedUrl('assets/index-CqBTKNAn.js?v=19'),
+  scopedUrl('assets/daily.js'),
   scopedUrl('assets/course.js'),
   scopedUrl('assets/progress.js'),
   scopedUrl('assets/index-CSSTOOWh.css'),

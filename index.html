@@ -25,9 +25,35 @@
         window.dispatchEvent(new Event('word-sprouts-install-ready'));
       });
     </script>
-    <script type="module" crossorigin src="/word-sprouts/assets/index-CqBTKNAn.js?v=18"></script>
+    <script type="module" crossorigin src="/word-sprouts/assets/index-CqBTKNAn.js?v=19"></script>
     <link rel="stylesheet" crossorigin href="/word-sprouts/assets/index-CSSTOOWh.css">
     <style>
+      .daily-report { display:grid; gap:6px; padding:16px 20px; border:2px solid #bfdfd5; border-radius:20px; background:#eaf8ef; color:#24534d; margin:12px 0 }
+      .daily-report strong { font-size:1.2rem }
+      .daily-report span { font-variant-numeric:tabular-nums }
+      .daily-report progress { width:100%; height:12px; accent-color:#388671 }
+      .daily-report small { font-size:.9rem; line-height:1.4 }
+      .daily-warning { position:fixed; z-index:2147483646; top:max(14px,env(safe-area-inset-top)); left:50%;
+        transform:translateX(-50%); background:#fff7cd; color:#25554e; width:max-content; max-width:90%; padding:13px 20px;
+        border:2px solid #efc667; border-radius:24px; font-size:1rem; font-weight:850; pointer-events:none; box-shadow:0 6px 20px #20433724 }
+      .daily-rest { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px;
+        background:radial-gradient(ellipse at 10% 125%,#93cbb1 0 31%,transparent 31.3%),
+          radial-gradient(ellipse at 92% 124%,#b6dcb7 0 33%,transparent 33.3%),linear-gradient(#c3e8ed,#eef6dd); color:#234e48; text-align:center }
+      .daily-rest section { width:min(100%,450px); padding:42px 24px; border-radius:36px; background:#fffdf3;
+        border:4px solid white; box-shadow:0 8px #87b6a6,0 18px 32px #32615320 }
+      .daily-rest strong { display:inline-block; font-size:.83rem; font-weight:850; letter-spacing:.1em; background:#e1f1e3; color:#386a58; padding:7px 15px; border-radius:20px }
+      .daily-rest h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.1; margin:16px 0 10px; letter-spacing:-.03em; color:#214b46; font-weight:900 }
+      .daily-rest p { margin:0 auto; max-width:295px; line-height:1.45; font-size:1.2rem; color:#45675e }
+      .daily-sprout { width:124px; height:140px; position:relative; margin:0 auto 24px }
+      .daily-sprout:before,.daily-sprout:after { content:""; position:absolute; background:#61b37c; width:56px; height:37px; top:12px;
+        left:6px; border-radius:4px 100% 4px 100%; transform:rotate(9deg) }
+      .daily-sprout:after { left:60px; top:4px; transform:scaleX(-1) rotate(18deg); background:#91c966 }
+      .daily-face { position:absolute; bottom:0; width:124px; height:98px; border-radius:52% 52% 48% 48%;
+        background:radial-gradient(ellipse at 16% 62%,#f5ac85 6%,transparent 7%),radial-gradient(ellipse at 84% 62%,#f5ac85 6%,transparent 7%),#ffdf8a;
+        box-shadow:inset 0 -8px #efc575,0 6px 0 #e2edd9; z-index:1 }
+      .daily-face i,.daily-face b { position:absolute; left:23%; top:40%; width:19px; height:10px; border-bottom:4px solid #35584a; border-radius:0 0 24px 24px }
+      .daily-face i+i { left:auto; right:23% }
+      .daily-face b { left:calc(50% - 7px); top:55%; width:14px; height:8px; border-width:3px }
       .practice-packs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:8px 0 22px }
       .practice-packs button { font:inherit; font-weight:800; font-size:.9rem; color:#24534d; padding:8px 4px;
         cursor:pointer; background:#fffdf4; border:2px solid #cae4da; box-shadow:0 4px #b4d8cc; border-radius:18px; line-height:1.12 }
