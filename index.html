@@ -25,8 +25,39 @@
         window.dispatchEvent(new Event('word-sprouts-install-ready'));
       });
     </script>
-    <script type="module" crossorigin src="/word-sprouts/assets/index-CqBTKNAn.js?v=17"></script>
+    <script type="module" crossorigin src="/word-sprouts/assets/index-CqBTKNAn.js?v=18"></script>
     <link rel="stylesheet" crossorigin href="/word-sprouts/assets/index-CSSTOOWh.css">
+    <style>
+      .practice-packs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:8px 0 22px }
+      .practice-packs button { font:inherit; font-weight:800; font-size:.9rem; color:#24534d; padding:8px 4px;
+        cursor:pointer; background:#fffdf4; border:2px solid #cae4da; box-shadow:0 4px #b4d8cc; border-radius:18px; line-height:1.12 }
+      .practice-packs button[aria-pressed=true] { background:#fff0a6; border-color:#f4ba42; box-shadow:0 4px #d49a32 }
+      .practice-packs span { display:block; font-size:1.55rem; margin:0 auto 5px }
+      @media (max-width:560px) {
+        .practice-packs { grid-template-columns:1fr 1fr }
+        .practice-packs button { display:flex; align-items:center; gap:6px; min-height:48px; text-align:left; font-size:.82rem }
+        .practice-packs span { margin:0 2px }
+      }
+      .hunt-scene:is(.scene-4,.scene-5,.scene-6,.scene-7,.scene-8,.scene-9,.scene-10,.scene-11,.scene-12) {
+        background:var(--art) center / 100% 100% no-repeat, linear-gradient(var(--sky) 0%,#fff9da 64%,var(--floor) 64%);
+        --sky:#a4e0fc; --floor:#93d395;
+        --art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380' preserveAspectRatio='none'%3E%3Cg fill='white' opacity='.75'%3E%3Crect x='90' y='65' width='132' height='26' rx='13'/%3E%3Ccircle cx='146' cy='57' r='34'/%3E%3Ccircle cx='184' cy='65' r='21'/%3E%3Crect x='348' y='35' width='170' height='29' rx='16'/%3E%3Ccircle cx='404' cy='37' r='28'/%3E%3C/g%3E%3Cpath d='M0 200Q120 95 330 230T600 167V310H0' fill='%237fc5ad'/%3E%3Cpath d='M0 260Q125 290 344 201T600 203V380H0' fill='%23afe18b'/%3E%3Cpath d='M200 380Q432 295 261 230Q530 295 364 380' fill='%23ffe6ab'/%3E%3Cg stroke='%23fff7de' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M0 255H130M470 255H600M30 241V279M70 241V279M110 241V279M490 241V279M530 241V279M570 241V279'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hunt-scene:is(.scene-7,.scene-8,.scene-10) {
+        --art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380' preserveAspectRatio='none'%3E%3Cpath d='M0 235H600' stroke='white' stroke-width='16'/%3E%3Cg stroke='white' stroke-width='8'%3E%3Crect x='220' y='24' width='160' height='130' rx='16' fill='%23b1eaff'/%3E%3Cpath d='M300 24V154M220 90H380'/%3E%3C/g%3E%3Cpath d='M180 0H247Q249 78 195 165H168Z M420 0H353Q351 78 405 165H432Z' fill='%23f7a293'/%3E%3Cellipse cx='300' cy='304' rx='190' ry='55' fill='%23fff1ba' stroke='%23ffe297' stroke-width='12'/%3E%3C/svg%3E");
+        --sky:#ffe2bc; --floor:#eeb485;
+      }
+      .hunt-scene:is(.scene-4,.scene-7) { --sky:#ffcbe0 }
+      .hunt-scene:is(.scene-5,.scene-10) { --sky:#a9eadc }
+      .hunt-scene:is(.scene-6,.scene-9) { --sky:#ffdc9a }
+      .hunt-scene:is(.scene-11,.scene-12) { --sky:#a3beff }
+      .hunt-scene.scene-12 .scene-ground { background:#889aa9; border-radius:0; height:24%; bottom:7%; left:0; right:0; border-block:5px solid white }
+      .scene-12 .scene-ground::after { content:""; position:absolute; top:50%; width:100%; border-top:4px dashed white }
+      .hunt-scene:not(.scene-1,.scene-2,.scene-3)>button { width:27%; max-width:116px; padding:4px; background:#ffffff97; border:2px solid white; box-shadow:0 5px #415f6426 }
+      .hunt-scene:not(.scene-1,.scene-2,.scene-3)>button.found { background:#dff3e7 }
+      .hunt-scene:not(.scene-1,.scene-2,.scene-3)>button>span { font-size:clamp(2.35rem,6vw,3.2rem); letter-spacing:normal }
+      .hunt-scene:not(.scene-1,.scene-2,.scene-3)>button small { overflow-wrap:anywhere; max-width:100%; font-size:.68rem }
+    </style>
   </head>
   <body>
     <div id="root"></div>
